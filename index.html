@@ -5629,9 +5629,8 @@ function initMap() {
     }
   });
 
-  const baseTiles = new CachedTileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
-    maxZoom: 20,
+  const baseTiles = new CachedTileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
     keepBuffer: 10,
     updateInterval: 80,
     updateWhenIdle: false,
@@ -5680,8 +5679,7 @@ function preloadNearbyTiles(lat, lng) {
         for (let dy = -span; dy <= span; dy++) {
           const x = center.x + dx;
           const y = center.y + dy;
-          const s = subdomains[Math.abs(x + y) % 4];
-          const url = `https://${s}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}.png`;
+          const url = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
           cache.match(url).then(cached => {
             if (!cached) {
               fetch(url, { mode: 'cors' }).then(res => {
